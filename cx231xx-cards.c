@@ -536,15 +536,29 @@ struct cx231xx_board cx231xx_boards[] = {
 
 	[CX231XX_BOARD_ICONBIT_U100] = {
 		.name = "Iconbit Analog Stick U100 FM",
-		.tuner_type = TUNER_ABSENT,
+		.tuner_type = TUNER_NXP_TDA18271,
+        .tuner_addr = 0x60,
+		.tuner_gpio = RDE250_XCV_TUNER,
+		.tuner_sif_gpio = 0x05,
+		.tuner_scl_gpio = 0x1a,
+		.tuner_sda_gpio = 0x1b,
 		.decoder = CX231XX_AVDECODER,
 		.output_mode = OUT_MODE_VIP11,
 		.demod_xfer_mode = 0,
 		.ctl_pin_status_mask = 0xFFFFFFC4,
 		.agc_analog_digital_select_gpio = 0x1C,
 		.gpio_pin_status_mask = 0x4001000,
+        .tuner_i2c_master = I2C_1_MUX_3,
+        .demod_i2c_master = I2C_2,
+        .demod_addr = 0x32, /* According with CxPlrCap.inf file */
+		.norm = V4L2_STD_NTSC,
 
 		.input = {{
+			.type = CX231XX_VMUX_TELEVISION,
+			.vmux = CX231XX_VIN_3_1,
+			.amux = CX231XX_AMUX_VIDEO,
+			.gpio = NULL,
+		}, {
 			.type = CX231XX_VMUX_COMPOSITE1,
 			.vmux = CX231XX_VIN_2_1,
 			.amux = CX231XX_AMUX_LINE_IN,
@@ -557,6 +571,11 @@ struct cx231xx_board cx231xx_boards[] = {
 			.amux = CX231XX_AMUX_LINE_IN,
 			.gpio = NULL,
 		} },
+		.radio = {
+            .type = CX231XX_RADIO,
+			.amux = CX231XX_AMUX_RADIO,
+			.gpio = NULL,
+		},
 	},
 	[CX231XX_BOARD_HAUPPAUGE_USB2_FM_PAL] = {
 		.name = "Hauppauge WinTV USB2 FM (PAL)",
