@@ -1587,7 +1587,10 @@ static int cx231xx_close(struct file *filp)
 	struct cx231xx *dev = video_drvdata(filp);
 	struct video_device *vdev = video_devdata(filp);
 
-	_vb2_fop_release(filp, NULL);
+	if (vdev->queue)
+		_vb2_fop_release(filp, NULL);
+	else
+		v4l2_fh_release(filp);
 
 	if (--dev->users == 0) {
 		/* Save some power by putting tuner to sleep */
