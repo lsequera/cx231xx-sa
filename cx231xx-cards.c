@@ -573,7 +573,7 @@ struct cx231xx_board cx231xx_boards[] = {
 		} },
 		.radio = {
             .type = CX231XX_RADIO,
-			.amux = CX231XX_AMUX_RADIO,
+			.amux = CX231XX_AMUX_VIDEO,
 			.gpio = NULL,
 		},
 	},

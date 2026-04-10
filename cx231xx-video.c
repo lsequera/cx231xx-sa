@@ -1164,7 +1164,9 @@ int cx231xx_s_frequency(struct file *file, void *priv,
 	/* set post channel change settings in DIF first */
 	rc = cx231xx_tuner_post_channel_change(dev);
 
-	if (need_if_freq || dev->tuner_type == TUNER_NXP_TDA18271) {
+	if (f->type == V4L2_TUNER_RADIO) {
+		if_frequency = 1250000;
+	} else if (need_if_freq || dev->tuner_type == TUNER_NXP_TDA18271) {
 		if (dev->norm & (V4L2_STD_MN | V4L2_STD_NTSC_443))
 			if_frequency = 5400000;  /*5.4MHz	*/
 		else if (dev->norm & V4L2_STD_B)
@@ -1179,7 +1181,10 @@ int cx231xx_s_frequency(struct file *file, void *priv,
 			if_frequency = 6900000;  /*6.9MHz	*/
 		else if (dev->norm & V4L2_STD_SECAM_LC)
 			if_frequency = 1250000;  /*1.25MHz	*/
+	}
 
+	if (f->type == V4L2_TUNER_RADIO || need_if_freq ||
+	    dev->tuner_type == TUNER_NXP_TDA18271) {
 		dev_dbg(dev->dev,
 			"if_frequency is set to %d\n", if_frequency);
 		cx231xx_set_Colibri_For_LowIF(dev, if_frequency, 1, 1);
@@ -1529,6 +1534,7 @@ static int cx231xx_v4l2_open(struct file *filp)
 		cx231xx_videodbg("video_open: setting radio device\n");
 
 		/* cx231xx_start_radio(dev); */
+		cx231xx_set_audio_decoder_input(dev, AUDIO_INPUT_TUNER_FM);
 
 		call_all(dev, tuner, s_radio);
 	}
